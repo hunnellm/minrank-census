@@ -44,6 +44,10 @@ were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 1
   `M9.txt`. The counts by method differ a little from `M9.txt`, because some of the searches are numerical. The file
   `followup_configurations.log` lists the Gröbner basis computations for `HEhbtjk`. This is one of the 2 graphs that the search left
   open. The other is `HFzf~z{`, which was settled by the cover rule.
+- The certificates of order 10 are too large for the repository. They are in the release
+  [certificates-order10](https://github.com/hunnellm/minrank-census/releases/tag/certificates-order10), as
+  `certificates_order10.tar.gz` (456 MB, SHA-256 `2038fe3b5bbdfbaf7b3372f701edec43f382d47ff0b9e3bd5d15ccaa78e9b8b9`). They are from
+  the first run of the census, so the 23 graphs in `hardest.txt` are marked `?` there. All other values agree with `M10.txt`.
 - `rational_matrices.json`: an integer matrix of nullity `Zhat` for each of the 2 graphs with method `rational`.
 
 ## Code
@@ -60,5 +64,10 @@ tar xzf certificates_order9.tar.gz
 python3 verify_certificates.py parts
 ```
 
-It takes a few seconds for order 9. It also checks the folder `parts` that `code/run_census.sh` writes. The values of `M` with
-method `formula` or `del` have no certificates. They come from the formulas for separations and from the values for one order less.
+It takes a few seconds for order 9. For order 10, unpack `certificates_order10.tar.gz` in a different folder, because it also makes a
+folder `parts`. Then the check takes about 8 minutes on 2 cores and needs numpy. All of the certificates pass: 76,067 integer matrices
+and 721 numerical solutions for order 9, and 4,697,379 integer matrices and 121,317 numerical solutions for order 10. The program also
+checks the folder `parts` that `code/run_census.sh` writes.
+
+The values of `M` with method `formula` or `del` have no certificates. They come from the formulas for separations and from the values
+for one order less.
