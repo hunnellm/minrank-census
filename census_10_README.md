@@ -26,7 +26,17 @@ graph6   Z   Zhat   M   method
 `Z` is the zero forcing number, `Zhat` the enhanced zero forcing number, `M` the maximum nullity, and `method` the step
 of the census that settled it: `formula` (cut vertex / 2-separation formula), `gram` (integer matrix, plain search),
 `del` (deletion bounds meet), `twin`, `twinC` (twins sharing a vector), `kant`, `kantD` (existence proof near a numerical
-solution), `gram2` (vectors in special position), `structD` (copying the structure of a numerical solution).
-Lines with `M = ?` (methods `nonum`, `deficient`) are the 23 graphs left open by the census; for these M is Zhat - 1 or
-Zhat. Since then, 5 of the 23 have been settled with M = Zhat - 1 (`ICzff^m~_`, `ICzfbzmz_`, `ICxvBvmz_`, `ICxvF^m~_`
-by the cover rule, `ICzvbp}xo` by a Gröbner basis computation); 18 remain open. See `census-workflow.pdf`.
+solution), `gram2` (vectors in special position), `structD` (copying the structure of a numerical solution), `cover`
+(unique cover rule), `grobner` (Gröbner basis computation), `rational` (rational matrix found from a Gröbner basis computation).
+
+Every graph has a value of `M`. The first run of the census left 23 graphs open, with `M` equal to `Zhat - 1` or `Zhat`, and they
+were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 17 by a Gröbner basis computation. For the other 2,
+`I?b@aVoN?` and `ICQf@pS]?`, `M = Zhat` by a rational matrix. See `census-workflow.pdf`.
+
+## Other files
+
+- `M_lt_Zhat.txt`: the 575 graphs of order 10 with `M < Zhat`, in the format above.
+- `M9.txt`: the same data for all 261,080 connected graphs of order 9.
+- `M9_lt_Zhat.txt`: the 5 graphs of order 9 with `M < Zhat`.
+- `hardest.txt`: the 23 graphs that the first run left open. The columns are the graph6 string, `Z`, `Zhat`, and the upper and lower
+  bounds for `M` from that run.
