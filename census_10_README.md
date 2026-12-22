@@ -31,7 +31,7 @@ solution), `gram2` (vectors in special position), `structD` (copying the structu
 
 Every graph has a value of `M`. The first run of the census left 23 graphs open, with `M` equal to `Zhat - 1` or `Zhat`, and they
 were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 17 by a Gröbner basis computation. For the other 2,
-`I?b@aVoN?` and `ICQf@pS]?`, `M = Zhat` by a rational matrix. See `census-workflow.pdf`.
+`I?b@aVoN?` and `ICQf@pS]?`, `M = Zhat` by a rational matrix. See `code/docs/census-workflow.pdf`.
 
 ## Other files
 
@@ -40,3 +40,19 @@ were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 1
 - `M9_lt_Zhat.txt`: the 5 graphs of order 9 with `M < Zhat`.
 - `hardest.txt`: the 23 graphs that the first run left open. The columns are the graph6 string, `Z`, `Zhat`, and the upper and lower
   bounds for `M` from that run.
+- `rational_matrices.json`: an integer matrix of nullity `Zhat` for each of the 2 graphs with method `rational`.
+
+## Code
+
+The folder `code` has the programs that made these files, for orders 9 and 10, with its own README. The methods are described in
+`code/docs/census-workflow.pdf`.
+
+`verify_certificates.py` checks the certificates of the census. It shares no code with the programs in `code`. A certificate is
+either an integer matrix, which is checked with exact integers, or a numerical solution, for which the program proves with exact
+integers that there is a real matrix near it.
+
+```
+python3 verify_certificates.py PARTS
+```
+
+Here `PARTS` is the folder `parts` that `code/run_census.sh` writes.

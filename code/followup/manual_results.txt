@@ -1,0 +1,3 @@
+# graph6  M  method   -- results that need an argument beyond the automatic steps; applied by settle_open_graphs.py
+# to graphs it marks 'needs-real'.  Each line must be backed by a script in this folder.
+ICzvbp}xo 6 grobner   # real_obstruction_example.py: complex matrices of nullity 7 exist, real ones do not

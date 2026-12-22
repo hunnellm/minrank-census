@@ -1,0 +1,18 @@
+{
+  "order10": {
+    "graphs": 11716571,
+    "census_methods": {"formula": 6602492, "gram": 4449834, "del": 295360, "twin": 191134, "twinC": 2,
+                       "kant": 119836, "kantD": 1481, "gram2": 43987, "structD": 12422, "unresolved": 23},
+    "followup_methods": {"cover": 4, "grobner": 17, "rational": 2},
+    "gaps_Z_minus_Zhat__Zhat_minus_M": {"0,0": 11687520, "1,0": 28476, "0,1": 575},
+    "note": "census run with MOD=400 chunks; counts by method can differ slightly on other machines (numerical searches), values of M cannot"
+  },
+  "order9": {
+    "graphs": 261080,
+    "census_methods": {"formula": 180190, "gram": 72718, "del": 4100, "twin": 2794, "kant": 678, "gram2": 554,
+                       "structD": 44, "unresolved": 2},
+    "followup_methods": {"cover": 1, "grobner": 1},
+    "gaps_Z_minus_Zhat__Zhat_minus_M": {"0,0": 260671, "1,0": 404, "0,1": 5},
+    "note": "the reference run used a different chunking from ORDER=9 ./run_census.sh, so counts by method may differ; values of M agree"
+  }
+}
