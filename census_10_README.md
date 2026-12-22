@@ -40,6 +40,10 @@ were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 1
 - `M9_lt_Zhat.txt`: the 5 graphs of order 9 with `M < Zhat`.
 - `hardest.txt`: the 23 graphs that the first run left open. The columns are the graph6 string, `Z`, `Zhat`, and the upper and lower
   bounds for `M` from that run.
+- `certificates_order9.tar.gz`: the certificates of order 9, from a run of `code` on 2026-12-22 that gave the values of `M` in
+  `M9.txt`. The counts by method differ a little from `M9.txt`, because some of the searches are numerical. The file
+  `followup_configurations.log` lists the Gröbner basis computations for `HEhbtjk`. This is one of the 2 graphs that the search left
+  open. The other is `HFzf~z{`, which was settled by the cover rule.
 - `rational_matrices.json`: an integer matrix of nullity `Zhat` for each of the 2 graphs with method `rational`.
 
 ## Code
@@ -52,7 +56,9 @@ either an integer matrix, which is checked with exact integers, or a numerical s
 integers that there is a real matrix near it.
 
 ```
-python3 verify_certificates.py PARTS
+tar xzf certificates_order9.tar.gz
+python3 verify_certificates.py parts
 ```
 
-Here `PARTS` is the folder `parts` that `code/run_census.sh` writes.
+It takes a few seconds for order 9. It also checks the folder `parts` that `code/run_census.sh` writes. The values of `M` with
+method `formula` or `del` have no certificates. They come from the formulas for separations and from the values for one order less.
