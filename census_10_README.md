@@ -25,8 +25,8 @@ graph6   Z   Zhat   M   method
 
 `Z` is the zero forcing number, `Zhat` the enhanced zero forcing number, `M` the maximum nullity, and `method` the step
 of the census that settled it: `formula` (cut vertex / 2-separation formula), `gram` (integer matrix, plain search),
-`del` (deletion bounds meet), `twin`, `twinC` (twins sharing a vector), `kant`, `kantD` (existence proof near a numerical
-solution), `gram2` (vectors in special position), `structD` (copying the structure of a numerical solution), `cover`
+`del` (deletion bounds meet), `twin`, `twinC` (twins sharing a vector), `kant`, `kantD` (the census found a numerical solution, and
+there is now an integer matrix in `exact_matrices.txt.gz`), `gram2` (vectors in special position), `structD` (copying the structure of a numerical solution), `cover`
 (unique cover rule), `grobner` (Gröbner basis computation), `rational` (rational matrix found from a Gröbner basis computation).
 
 Every graph has a value of `M`. The first run of the census left 23 graphs open, with `M` equal to `Zhat - 1` or `Zhat`, and they
@@ -48,12 +48,20 @@ were settled afterward. For 21 of them `M = Zhat - 1`, 4 by the cover rule and 1
   [certificates-order10](https://github.com/hunnellm/minrank-census/releases/tag/certificates-order10), as
   `certificates_order10.tar.gz` (456 MB, SHA-256 `2038fe3b5bbdfbaf7b3372f701edec43f382d47ff0b9e3bd5d15ccaa78e9b8b9`). They are from
   the first run of the census, so the 23 graphs in `hardest.txt` are marked `?` there. All other values agree with `M10.txt`.
+- `exact_matrices.txt.gz`: a symmetric integer matrix with graph `G` and nullity at least `M(G)` for each of the 121,995 graphs with
+  method `kant` or `kantD` in `M9.txt` and `M10.txt`. They were added on 2026-12-30, so none of the values depends on a numerical
+  solution any more. A line is `graph6 M n a_11 a_12 ... a_1n a_22 ... a_nn`, the upper triangle of the matrix. The file has 122,474
+  lines, because it also has the graphs with only a numerical solution in `certificates_order9.tar.gz`. Most of the matrices were found by solving
+  linear equations with small integers, and the others by starting with a numerical solution.
 - `rational_matrices.json`: an integer matrix of nullity `Zhat` for each of the 2 graphs with method `rational`.
 
 ## Code
 
 The folder `code` has the programs that made these files, for orders 9 and 10, with its own README. The methods are described in
 `code/docs/census-workflow.pdf`.
+
+`check_matrices.py` checks every matrix in `exact_matrices.txt.gz` with exact integers, and that no graph with method `kant` or `kantD`
+is without a matrix. Run `python3 check_matrices.py` in this folder. It takes about 20 seconds and needs only the standard library.
 
 `verify_certificates.py` checks the certificates of the census. It shares no code with the programs in `code`. A certificate is
 either an integer matrix, which is checked with exact integers, or a numerical solution, for which the program proves with exact
